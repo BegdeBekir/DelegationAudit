@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "delegationaudit"
+version = "1.0.0"
+description = "Map Kerberos delegation in Active Directory — unconstrained, constrained with and without protocol transition, and resource-based — and flag the paths that lead to a domain controller."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "BegdeBekir"}]
+keywords = ["pentest", "security", "network", "active-directory", "kerberos", "delegation", "rbcd", "unconstrained-delegation"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "Topic :: Security",
+    "Topic :: System :: Networking",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/BegdeBekir/DelegationAudit"
+Issues = "https://github.com/BegdeBekir/DelegationAudit/issues"
+
+[project.scripts]
+delegationaudit = "delegationaudit.cli:main"
+
+[tool.setuptools]
+packages = ["delegationaudit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
