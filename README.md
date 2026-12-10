@@ -4,6 +4,10 @@
 
 **Map Kerberos delegation in Active Directory — unconstrained, constrained with and without protocol transition, and resource-based — and flag the paths that lead to a domain controller.**
 
+![DelegationAudit — a real run](docs/demo.svg)
+
+<sub>A real run, recorded for this README — where it ran is in the window title and under [Tested against](#tested-against).</sub>
+
 Kerberos delegation lets a service act as the users who connect to it. Configured carelessly it is one of the
 shortest paths to domain admin: an unconstrained-delegation server plus a coerced DC authentication gives the DC's
 TGT; constrained delegation with protocol transition to `cifs/dc01` *is* domain admin for whoever owns the service

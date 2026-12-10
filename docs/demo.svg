@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1225" height="420" viewBox="0 0 1225 420" role="img" aria-label="delegationaudit — network lab (Samba AD + services)">
+<rect width="1225" height="420" rx="10" fill="#0d1117"/>
+<rect width="1225" height="30" rx="10" fill="#161b22"/><rect y="20" width="1225" height="10" fill="#161b22"/>
+<circle cx="18" cy="15" r="6" fill="#ff5f57"/><circle cx="38" cy="15" r="6" fill="#febc2e"/><circle cx="58" cy="15" r="6" fill="#28c840"/>
+<text x="612" y="19" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12">delegationaudit — network lab (Samba AD + services)</text>
+<g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" xml:space="preserve" style="white-space:pre">
+<text x="20" y="62"><tspan fill="#3fb950" font-weight="bold">$ </tspan><tspan fill="#e6edf3">delegationaudit --from scan.json -u auditor -p '***' -d lab.local</tspan></text>
+<text x="20" y="89"><tspan fill="#79c0ff" font-weight="bold">ACCOUNT          TYPE      DELEGATION                   TARGETS / ALLOWED PRINCIPALS                            ANY AUTH  DC                         …</tspan></text>
+<text x="20" y="107"><tspan fill="#484f58">---------------  --------  ---------------------------  ------------------------------------------------------  --------  ---------------------------…</tspan></text>
+<text x="20" y="125"><tspan fill="#c9d1d9">APPSRV01$        computer  unconstrained                any service (TGTs of every connecting user are cached)</tspan></text>
+<text x="20" y="143"><tspan fill="#c9d1d9">legacyweb$       computer  unconstrained                any service (TGTs of every connecting user are cached)</tspan></text>
+<text x="20" y="161"><tspan fill="#c9d1d9">WEB01$           computer  constrained (Kerberos only)  cifs/filesrv02.lab.local                                no</tspan></text>
+<text x="20" y="179"><tspan fill="#c9d1d9">svc_iis          user      constrained (any auth)       cifs/dc01.lab.local, cifs/DC01                          yes       cifs/dc01.lab.local, cifs/D…</tspan></text>
+<text x="20" y="197"><tspan fill="#c9d1d9">FILESRV02$       computer  resource-based (RBCD)        WEB01$</tspan></text>
+<text x="20" y="215"><tspan fill="#c9d1d9">APPSRV01$        computer  resource-based (RBCD)        Domain Users                                                                                 …</tspan></text>
+<text x="20" y="233"><tspan fill="#c9d1d9">(tier-0 admins)  summary   can be delegated             Administrator, old_admin, svc_sccm_push                                                      …</tspan></text>
+<text x="20" y="269"><tspan fill="#79c0ff" font-weight="bold">SEVERITY  TARGET          FINDING</tspan></text>
+<text x="20" y="287"><tspan fill="#484f58">--------  --------------  ---------------------------------------------------------</tspan></text>
+<text x="20" y="305"><tspan fill="#ff5c5c" font-weight="bold">CRITICAL</tspan><tspan fill="#c9d1d9">  10.77.0.10:389  Constrained delegation to a domain controller service</tspan></text>
+<text x="20" y="323"><tspan fill="#ff9f43" font-weight="bold">HIGH</tspan><tspan fill="#c9d1d9">      10.77.0.10:389  2 non-DC computer(s) trusted for unconstrained delegation</tspan></text>
+<text x="20" y="341"><tspan fill="#ff9f43" font-weight="bold">HIGH</tspan><tspan fill="#c9d1d9">      10.77.0.10:389  Resource-based delegation granted to a broad group</tspan></text>
+<text x="20" y="359"><tspan fill="#f5d547" font-weight="bold">MEDIUM</tspan><tspan fill="#c9d1d9">    10.77.0.10:389  Resource-based constrained delegation configured</tspan></text>
+<text x="20" y="377"><tspan fill="#f5d547" font-weight="bold">MEDIUM</tspan><tspan fill="#c9d1d9">    10.77.0.10:389  3 tier-0 admin(s) can be impersonated through delegation</tspan></text>
+<text x="20" y="395"><tspan fill="#5dade2" font-weight="bold">LOW</tspan><tspan fill="#c9d1d9">       10.77.0.10:389  Constrained delegation configured</tspan></text>
+</g>
+</svg>
